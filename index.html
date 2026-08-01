@@ -1,79 +1,43 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For My Bestie 💖</title>
+
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail for Penguin</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e8,#d7f3ff);display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden}
-.card{background:#fff;width:90%;max-width:680px;padding:28px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.2);text-align:center}
-h1,h2{color:#ff4d88}p{color:#555;line-height:1.7}
-button{padding:12px 28px;border:none;border-radius:30px;font-size:18px;margin:10px;cursor:pointer}
-#yes{background:#ff4d88;color:#fff}#no{background:#ddd}
-#loading,#final{display:none}#final img{width:270px;border-radius:18px}
-pre{white-space:pre-wrap;background:#fff8fb;padding:15px;border-radius:12px;color:#444}
-</style></head><body>
-<div class="card">
-<div id="intro">
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ffd6e8,#d7f3ff);display:flex;justify-content:center;align-items:center;min-height:100vh}
+.card{background:#fff;width:90%;max-width:700px;padding:28px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+button{padding:12px 26px;border:0;border-radius:25px;cursor:pointer;font-size:18px}
+#mail,#content,#loading,#final{display:none}#mail{display:block}
+#yes{background:#ff4d88;color:#fff}#no{background:#ddd}img{width:280px;border-radius:18px}
+h1,h2{color:#ff4d88}p{line-height:1.7;color:#555}
+</style></head><body><div class="card">
+<div id="mail">
+<h1>📬 New Mail Received</h1><hr>
+<p><b>From:</b> Harry Potter 🪄<br><b>To:</b> Penguin 🐧<br><b>Subject:</b> A Little Something For My Bestie ❤️</p>
+<button onclick="openMail()">✉️ Open Mail</button>
+</div>
+
+<div id="content">
 <h1>Hey Bestie 💙</h1>
 <p>Thank you for trusting me with your secrets and for being such a wonderful person. Whenever life gets heavy, remember you can always text or call me. I'll always be here to listen, support you, and of course... annoy you until you smile. 😂💕</p>
 <h2>🥹 Will You Be My Best Friend Forever? 💖</h2>
-<p><i>(Choose wisely... the No button has other plans 😜)</i></p>
 <button id="yes">YES 💙</button><button id="no">NO 🙈</button>
 </div>
 
 <div id="loading">
 <h1>💖 Friendship Request Accepted!</h1>
-<p>Verifying friendship...</p>
-<progress id="bar" max="100" value="0" style="width:80%;height:20px"></progress>
-<p id="pct">0%</p>
-<p>Preparing your Lifetime Friendship Card...</p>
+<progress id="bar" max="100" value="0" style="width:80%"></progress><p id="pct">0%</p>
 </div>
 
 <div id="final">
-<img src="harry_penguin.png" alt="Harry Penguin">
+<img src="harry_penguin.png">
 <h1>🥹 YAY!! Best Friends Forever! 💖</h1>
-<pre>🏆 FRIENDSHIP CERTIFICATE
-
-This certifies that
-
-❤️ Penguin ❤️
-
-is officially
-
-✨ Harry Potter's ✨
-
-BEST FRIEND FOREVER
-
-Issued On:
-Friendship Day
-
-Valid Until:
-♾️ Forever</pre>
-
-<p><b>Congratulations! Your Lifetime Premium Friendship Membership has officially been activated! 🎉</b></p>
-<p>Membership Benefits:<br>
-😂 Unlimited terrible jokes<br>
-😈 Lifetime supply of Harry Potter's annoying moments<br>
-🤍 Someone who'll always listen<br>
-📞 24×7 support whenever life feels too much<br>
-☕ Unlimited random conversations and memes
-</p>
-
-<p>Thank you for trusting me with your secrets. It really means a lot to me.<br><br>
-I know you worry about things more than you should, so whenever life feels heavy or your thoughts get too loud, remember you don't have to handle everything alone.<br><br>
-I'm always just one text or call away—whether you want advice, someone to listen, or just someone to annoy you until you smile. ❤️</p>
-
-<h2>Now there's only one rule... 💙</h2>
-<p>No matter how busy life gets, no matter how far life takes us, let's always stay the same silly, supportive, and inseparable best friends. 🤝</p>
-
+<p><b>🏆 Friendship Certificate</b><br>This certifies that <b>Penguin 🐧</b> is officially <b>Harry Potter's Best Friend Forever</b>.<br>Valid Until: ♾️ Forever</p>
+<p><b>🎉 Lifetime Friendship Membership Activated!</b></p>
+<p>😂 Unlimited terrible jokes<br>😈 Lifetime Harry Potter annoyance<br>🤍 Someone who'll always listen<br>📞 24×7 support<br>☕ Unlimited random conversations and memes</p>
+<p>Thank you for trusting me with your secrets. It really means a lot to me.<br><br>I know you worry more than you should, so whenever life feels heavy, remember you never have to face it alone. I'm always just one text or call away—whether you need advice, someone to listen, or simply someone to annoy you until you smile. ❤️</p>
 <p><b>Your Partner-in-Crime,<br>Harry Potter 🐧💙</b></p>
-</div>
-</div>
+</div></div>
 <script>
-const no=document.getElementById('no');
-function mv(){no.style.position='fixed';no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-60)+'px';}
-no.onmouseover=mv;no.ontouchstart=e=>{e.preventDefault();mv();}
-yes.onclick=()=>{
-intro.style.display='none';loading.style.display='block';
-let v=0;const bar=document.getElementById('bar'),pct=document.getElementById('pct');
-const t=setInterval(()=>{v+=5;bar.value=v;pct.textContent=v+"%";if(v>=100){clearInterval(t);loading.style.display='none';final.style.display='block';}},100);
-}
+function openMail(){mail.style.display='none';content.style.display='block';}
+no.onmouseover=function(){this.style.position='fixed';this.style.left=Math.random()*(innerWidth-120)+'px';this.style.top=Math.random()*(innerHeight-60)+'px';}
+yes.onclick=function(){content.style.display='none';loading.style.display='block';let v=0;let t=setInterval(()=>{v+=5;bar.value=v;pct.innerText=v+'%';if(v>=100){clearInterval(t);loading.style.display='none';final.style.display='block';}},80);}
 </script></body></html>
