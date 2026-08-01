@@ -1,0 +1,44 @@
+
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Best Friend 💙</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e8,#d7f3ff);display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden}
+.card{background:#fff;padding:28px;border-radius:22px;max-width:650px;width:90%;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:.7s}
+img{width:270px;border-radius:18px}
+h1,h2{color:#ff4d88}p{color:#555;line-height:1.7}
+button{padding:12px 30px;border:0;border-radius:30px;font-size:18px;margin:10px;cursor:pointer}
+#yes{background:#ff4d88;color:#fff}#no{background:#ddd}
+#final{display:none;opacity:0;transition:opacity 1s}
+</style></head><body>
+<div class="card">
+<div id="intro">
+<h1>Hey Bestie 💙</h1>
+<p>Thank you for trusting me with your secrets and for being such a wonderful person. Whenever life gets heavy, remember you can always text or call me. I'll always be here to listen, support you, and of course... annoy you until you smile. 😂💕</p>
+<h2>🥹 Will You Be My Best Friend Forever? 💖</h2>
+<p><i>(Choose wisely... the No button has other plans 😜)</i></p>
+<button id="yes">YES 💙</button>
+<button id="no">NO 🙈</button>
+</div>
+
+<div id="final">
+<img src="harry_penguin.png">
+<h1>🥹 YAY!! Best Friends Forever! 💖</h1>
+<p><b>Officially Best Friends Forever!</b> 🐧💕<br><br>
+Thank you for trusting me with your secrets. Whenever life gets heavy, remember you can always talk to me. I'll always be here—to listen, support you, and of course... <b>annoy you until you smile.</b> 😂❤️<br><br>
+Love,<br><b>Harry Potter 🐧</b></p>
+</div>
+</div>
+<script>
+const no=document.getElementById('no');
+function move(){no.style.position='fixed';no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-60)+'px';}
+no.onmouseover=move;
+no.ontouchstart=e=>{e.preventDefault();move();};
+yes.onclick=()=>{
+ intro.style.opacity='0';
+ setTimeout(()=>{
+   intro.style.display='none';
+   final.style.display='block';
+   setTimeout(()=>final.style.opacity='1',50);
+ },700);
+};
+</script></body></html>
